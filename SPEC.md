@@ -1,14 +1,14 @@
-# NFL +EV Scanner: Spec
+# +EV Scanner: Spec
 
 ## Goal
 Find bets where a sportsbook's price beats the fair price, after removing the vig from a sharp book's line. Track every flagged bet and measure closing line value (CLV), so it's clear whether the edge is real.
 
 ## 1. Odds data
-- Source: The Odds API, sport `americanfootball_nfl`.
+- Source: The Odds API. The sport is `SPORT` in `config.R` (currently `basketball_nba`; `americanfootball_nfl` also supported). Each sport keeps its own `data/<sport>/` and `reports/<sport>/` folders.
 - Markets: moneyline (`h2h`), spreads and totals.
-- Fair-price book: **[SHARP BOOK, e.g. pinnacle]**. Check that it's included in my API plan's regions.
-- Books to bet at: **[LIST THE BOOKS I HAVE ACCOUNTS WITH]**.
-- Save each raw API response to `data/raw/` with a timestamp before processing it.
+- Fair-price book: **Pinnacle** (`pinnacle`), confirmed available on my API plan.
+- Books to bet at: **DraftKings, FanDuel, BetMGM** (`draftkings`, `fanduel`, `betmgm`).
+- Save each raw API response to `data/<sport>/raw/` with a timestamp before processing it.
 
 ## 2. Odds conversions
 - American to decimal, decimal to implied probability, and back.
@@ -39,14 +39,14 @@ For the side being bet, take the **lowest** fair probability across the four met
 Fractional Kelly using the worst-case fair probability. `KELLY_FRACTION` starts at 0.25. Cap each bet at 1% of `BANKROLL`.
 
 ## 7. Log and CLV
-Append every flagged bet to `data/bets.csv`: timestamp, game, market, side, line, book, price, fair probability (each method and worst case), EV and stake.
+Append every flagged bet to `data/<sport>/bets.csv`: timestamp, game, market, side, line, book, price, fair probability (each method and worst case), EV and stake.
 
-After kickoff, record the sharp book's closing line for each bet, devig it the same way, and calculate:
+After the game starts, record the sharp book's closing line for each bet, devig it the same way, and calculate:
 - **CLV** = fair probability at close minus implied probability of the price taken
 - Result and profit, once the game is final
 
 ## 8. Report
-A weekly summary: number of bets, average EV at bet time, average CLV, share of bets with positive CLV, and profit. Include a chart of cumulative CLV.
+A weekly summary (NFL weeks run Tuesday-Monday; other sports Monday-Sunday, US Eastern dates): number of bets, average EV at bet time, average CLV, share of bets with positive CLV, and profit. Include a chart of cumulative CLV.
 
 ## Build order
 1. Conversions and devig functions, with tests

@@ -1,18 +1,21 @@
 # Weekly summary and cumulative CLV chart.
 
-nfl_week_start <- function(time) {
-  # NFL weeks run Thursday-Monday; start each week on Tuesday in US Eastern
-  # time, so Monday Night Football (Tuesday ~01:15 UTC) stays in its week.
+week_start <- function(time, sport) {
+  # Weeks use US Eastern dates, so a late tip-off or Monday Night Football
+  # (early next day in UTC) stays on the day it is played.
   local <- as.Date(format(time, "%Y-%m-%d", tz = "America/New_York"))
-  wday  <- as.POSIXlt(local)$wday            # 0 = Sunday, 2 = Tuesday
-  local - (wday - 2) %% 7
+  wday  <- as.POSIXlt(local)$wday                    # 0 = Sunday ... 6 = Saturday
+  first <- if (sport == "americanfootball_nfl") 2 else 1  # NFL: Tuesday; else Monday
+  local - (wday - first) %% 7
 }
 
-report_data <- function(log, outcomes) {
+sport_label <- function(sport) toupper(sub("^.*_", "", sport))
+
+report_data <- function(log, outcomes, sport = SPORT) {
   log |>
     dplyr::select(bet_id, logged_at, commence_time, ev, stake) |>
     dplyr::left_join(dplyr::select(outcomes, bet_id, clv, result, profit), by = "bet_id") |>
-    dplyr::mutate(week = nfl_week_start(commence_time))
+    dplyr::mutate(week = week_start(commence_time, sport))
 }
 
 safe_mean <- function(x) {
@@ -53,7 +56,7 @@ cumulative_clv <- function(data) {
 CHART <- list(series = "#257de0", text = "#191919", text_2 = "#666666",
               grid = "#e7e7e7", surface = "#ffffff")
 
-plot_cumulative_clv <- function(cum) {
+plot_cumulative_clv <- function(cum, label = NULL) {
   last <- dplyr::slice_tail(cum, n = 1)
   ggplot2::ggplot(cum, ggplot2::aes(bet_number, cum_clv * 100)) +
     # Zero reference: above it, bets are beating the close on aggregate.
@@ -71,10 +74,10 @@ plot_cumulative_clv <- function(cum) {
     ggplot2::scale_x_continuous(breaks = scales::breaks_pretty(),
                                 expand = ggplot2::expansion(mult = c(0.02, 0.12))) +
     ggplot2::labs(
-      title = "Cumulative closing line value",
-      subtitle = sprintf("Sum of CLV over %d bets in kickoff order; a rising line means beating the close",
+      title = paste(c("Cumulative closing line value", label), collapse = ": "),
+      subtitle = sprintf("Sum of CLV over %d bets in start-time order; a rising line means beating the close",
                          nrow(cum)),
-      x = "Bets (kickoff order)", y = "Cumulative CLV (percentage points)"
+      x = "Bets (start-time order)", y = "Cumulative CLV (percentage points)"
     ) +
     clv_theme()
 }
@@ -93,14 +96,14 @@ clv_theme <- function() {
     )
 }
 
-write_report <- function(log, outcomes, dir = REPORT_DIR) {
-  data    <- report_data(log, outcomes)
+write_report <- function(log, outcomes, dir = REPORT_DIR, sport = SPORT) {
+  data    <- report_data(log, outcomes, sport)
   summary <- weekly_summary(data)
   dir.create(dir, recursive = TRUE, showWarnings = FALSE)
   readr::write_csv(summary, file.path(dir, "weekly_summary.csv"), na = "")
   cum <- cumulative_clv(data)
   if (nrow(cum) > 0) {
-    ggplot2::ggsave(file.path(dir, "cumulative_clv.png"), plot_cumulative_clv(cum),
+    ggplot2::ggsave(file.path(dir, "cumulative_clv.png"), plot_cumulative_clv(cum, sport_label(sport)),
                     width = 8, height = 4.5, dpi = 150, bg = CHART$surface)
   }
   invisible(summary)

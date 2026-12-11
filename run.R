@@ -1,6 +1,8 @@
 # Run the scanner: source("run.R")
 source("config.R")
 for (f in list.files("R", pattern = "\\.R$", full.names = TRUE)) source(f)
+check_settings(CACHE_MINUTES, MAX_STALE_MINUTES)
+message("Sport: ", SPORT)
 
 odds <- parse_odds(fetch_odds())
 message(sprintf("Loaded %d prices across %d games.",

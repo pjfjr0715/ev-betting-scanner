@@ -1,6 +1,6 @@
 # Project rules for Claude Code
 
-This project finds +EV NFL bets by comparing sportsbook prices to a devigged fair price. Read `SPEC.md` before starting any task.
+This project finds +EV bets (the sport is set by `SPORT` in `config.R`, currently NBA) by comparing sportsbook prices to a devigged fair price. Read `SPEC.md` before starting any task.
 
 ## How to work
 - Plan first. For any change bigger than a few lines, describe the plan and wait for my OK.
