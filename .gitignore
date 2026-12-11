@@ -1,0 +1,13 @@
+# Secrets: the API key lives here and must never be committed
+.Renviron
+
+# Cached API responses and the bet log (local data, not code)
+data/
+
+# R session files
+.Rhistory
+.RData
+.Rproj.user/
+
+# Generated reports (rebuilt by run.R)
+reports/

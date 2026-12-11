@@ -1,0 +1,50 @@
+[
+  {
+    "id": "game1",
+    "sport_key": "americanfootball_nfl",
+    "sport_title": "NFL",
+    "commence_time": "2026-12-13T18:00:00Z",
+    "home_team": "Buffalo Bills",
+    "away_team": "Miami Dolphins",
+    "bookmakers": [
+      {
+        "key": "pinnacle",
+        "title": "Pinnacle",
+        "last_update": "2026-12-11T15:00:00Z",
+        "markets": [
+          {"key": "h2h", "last_update": "2026-12-11T15:00:00Z",
+           "outcomes": [{"name": "Buffalo Bills", "price": -150},
+                        {"name": "Miami Dolphins", "price": 130}]},
+          {"key": "spreads", "last_update": "2026-12-11T14:58:00Z",
+           "outcomes": [{"name": "Buffalo Bills", "price": -108, "point": -3.0},
+                        {"name": "Miami Dolphins", "price": -102, "point": 3.0}]},
+          {"key": "totals", "last_update": "2026-12-11T14:59:00Z",
+           "outcomes": [{"name": "Over", "price": -105, "point": 47.5},
+                        {"name": "Under", "price": -105, "point": 47.5}]}
+        ]
+      },
+      {
+        "key": "draftkings",
+        "title": "DraftKings",
+        "last_update": "2026-12-11T15:01:00Z",
+        "markets": [
+          {"key": "h2h", "last_update": "2026-12-11T15:01:00Z",
+           "outcomes": [{"name": "Buffalo Bills", "price": -145},
+                        {"name": "Miami Dolphins", "price": 122}]},
+          {"key": "spreads", "last_update": "2026-12-11T15:01:00Z",
+           "outcomes": [{"name": "Buffalo Bills", "price": -110, "point": -3.5},
+                        {"name": "Miami Dolphins", "price": -110, "point": 3.5}]}
+        ]
+      }
+    ]
+  },
+  {
+    "id": "game2",
+    "sport_key": "americanfootball_nfl",
+    "sport_title": "NFL",
+    "commence_time": "2026-12-14T01:15:00Z",
+    "home_team": "Dallas Cowboys",
+    "away_team": "New York Giants",
+    "bookmakers": []
+  }
+]
