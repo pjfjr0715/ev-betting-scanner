@@ -18,7 +18,7 @@ is one setting.
 I started +EV betting in November 2025 by building my own odds screener. The
 real-time odds data it needed cost more than I could justify, so I switched to
 a commercial odds screener and kept betting. This project is me going back and
-rebuilding the screener properly, **within the Odds API's free tier**. That
+building the screener properly, **within the Odds API's free tier**. That
 budget drove most of the design: one API call fetches every game, market and
 book for 3 credits, and every response is cached and reused.
 
